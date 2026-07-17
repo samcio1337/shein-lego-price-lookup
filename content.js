@@ -1,4 +1,6 @@
-/* global browser */
+/* global browser, chrome */
+
+const extensionApi = globalThis.browser || globalThis.chrome;
 
 const CARD_SELECTOR = ".product-card__bottom-wrapper";
 const TITLE_LINK_SELECTOR = "a.goods-title-link--jump.goods-title-link";
@@ -71,7 +73,7 @@ async function enhanceCard(card) {
   const legoId = getLegoId(titleLink.getAttribute("href") || "");
   if (!legoId) return;
 
-  const result = await browser.runtime.sendMessage({
+  const result = await extensionApi.runtime.sendMessage({
     type: "getPromoKlockiPrice",
     legoId
   });

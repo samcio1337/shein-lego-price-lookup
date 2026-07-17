@@ -39,6 +39,14 @@ This temporary Firefox extension adds the current PromoKlocki market price next 
 
 Temporary add-ons remain installed until Firefox is restarted. For a permanent signed installation, package these files as a ZIP/XPI and submit it through Firefox Add-ons.
 
+## Install in Chrome
+
+1. Open `chrome://extensions` and enable **Developer mode**.
+2. Click **Load unpacked**.
+3. Select the `chrome` folder in this repository.
+
+The Chrome build uses Manifest V3 and a service worker. A ready-to-install ZIP is also available as `shein-lego-price-lookup-chrome.zip`.
+
 ## Development
 
 The project is intentionally dependency-free: plain JavaScript, CSS, and a Firefox WebExtension manifest. Run the syntax checks with:
