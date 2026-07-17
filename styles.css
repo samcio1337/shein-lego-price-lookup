@@ -16,5 +16,32 @@
 .promoklocki-price--0-10 { color: #16803c; }
 
 /* A lower SHEIN price is a deal. */
-.promoklocki-price--deal { color: #ff2020; font-weight: 800; }
+.promoklocki-price--deal-0-10 {
+  color: #ff2020;
+  font-weight: 800;
+}
+
+.promoklocki-price--deal-10-20 {
+  color: #b7ff00;
+  font-weight: 800;
+}
+
+.promoklocki-price--deal-20-plus {
+  color: #ff2020;
+  font-weight: 800;
+  animation: promoklocki-deal-pulse 1.2s ease-in-out infinite;
+  text-shadow: 0 0 4px rgba(255, 32, 32, 0.8), 0 0 10px rgba(255, 32, 32, 0.65);
+}
+
+@keyframes promoklocki-deal-pulse {
+  0%, 100% {
+    filter: brightness(1);
+    text-shadow: 0 0 4px rgba(255, 32, 32, 0.8), 0 0 10px rgba(255, 32, 32, 0.65);
+  }
+  50% {
+    filter: brightness(1.5);
+    text-shadow: 0 0 7px rgba(255, 32, 32, 1), 0 0 18px rgba(255, 32, 32, 0.95);
+  }
+}
+
 .promoklocki-price--unknown { color: #147a3d; }

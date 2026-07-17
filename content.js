@@ -32,7 +32,12 @@ function getPriceClass(sheinPrice, promoKlockiPrice) {
   if (sheinPrice === null || promoKlockiPrice <= 0) return "promoklocki-price--unknown";
 
   const difference = ((sheinPrice - promoKlockiPrice) / promoKlockiPrice) * 100;
-  if (difference < 0) return "promoklocki-price--deal";
+  if (difference < 0) {
+    const discount = -difference;
+    if (discount < 10) return "promoklocki-price--deal-0-10";
+    if (discount < 20) return "promoklocki-price--deal-10-20";
+    return "promoklocki-price--deal-20-plus";
+  }
   if (difference > 50) return "promoklocki-price--over-50";
   if (difference >= 40) return "promoklocki-price--40-50";
   if (difference >= 30) return "promoklocki-price--30-40";
@@ -44,9 +49,12 @@ function getPriceClass(sheinPrice, promoKlockiPrice) {
 function createPriceElement(legoId, promoKlockiPrice, sheinPrice) {
   const element = document.createElement("span");
   const isDeal = sheinPrice !== null && sheinPrice < promoKlockiPrice;
-  element.className = `promoklocki-price ${getPriceClass(sheinPrice, promoKlockiPrice)}`;
+  const priceClass = getPriceClass(sheinPrice, promoKlockiPrice);
+  const fireCount = priceClass === "promoklocki-price--deal-20-plus" ? 3 : isDeal ? 1 : 0;
+  const fireEmojis = "🔥".repeat(fireCount);
+  element.className = `promoklocki-price ${priceClass}`;
   element.dataset.promoklockiLegoId = legoId;
-  element.textContent = `${isDeal ? "🔥 " : ""}PromoKlocki: ${formatPrice(promoKlockiPrice)}${isDeal ? " 🔥" : ""}`;
+  element.textContent = `${fireEmojis}${fireEmojis ? " " : ""}PromoKlocki: ${formatPrice(promoKlockiPrice)}${fireEmojis ? ` ${fireEmojis}` : ""}`;
   element.title = `Cena rynkowa zestawu LEGO ${legoId} według PromoKlocki`;
   return element;
 }
