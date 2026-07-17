@@ -1,0 +1,29 @@
+{
+  "manifest_version": 2,
+  "name": "SHEIN LEGO Price Lookup",
+  "version": "1.0.0",
+  "description": "Shows PromoKlocki market prices on LEGO listings at SHEIN.",
+  "permissions": [
+    "https://api.promoklocki.pl/*"
+  ],
+  "background": {
+    "scripts": ["background.js"]
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "https://*.shein.com/*",
+        "https://shein.com/*"
+      ],
+      "js": ["content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "shein-lego-price-lookup@example.com",
+      "strict_min_version": "109.0"
+    }
+  }
+}
